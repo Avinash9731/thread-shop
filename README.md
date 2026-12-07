@@ -1,13 +1,12 @@
 # THREAD shop on Cloudflare
 
-Static site (`public/`) plus the API as one Cloudflare Worker (`src/worker.mjs`, `api/`, `lib/`). Database stays on Neon.
+Static site (`public/`) plus the API as one Cloudflare Worker (`src/worker.mjs`, `api/`, `lib/`). Database is Cloudflare D1 (`thread-shop`, bound as `DB` in `wrangler.jsonc`); tables are created on first request.
 
 ## Variables (Cloudflare > Workers & Pages > thread-shop > Settings > Variables and secrets)
-Use the same values as on Vercel.
+
 
 | Name | Type |
 |---|---|
-| DATABASE_URL | Secret (Neon connection string) |
 | SESSION_SECRET | Secret |
 | ADMIN_PASSWORD | Secret |
 | ADMIN_USER | Text (default `admin`) |
@@ -24,4 +23,4 @@ Once, from this folder, run `npm install && npm run pull`, then commit `public/`
 `api/admin.js` is a placeholder. Copy the real one from the old site over it.
 
 ## Photos uploaded in the admin
-Stored in Postgres (table `images`). Photos uploaded before the move are copied over from the old site the first time they are viewed.
+Stored in D1 (table `images`). Photos uploaded before the move are copied over from the old site the first time they are viewed.

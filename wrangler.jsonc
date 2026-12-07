@@ -10,6 +10,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/product-*", "/", "/admin", "/admin/"]
   },
+  "d1_databases": [{ "binding": "DB", "database_name": "thread-shop", "database_id": "91c296bf-e81e-4a0c-9c6d-db5a56fad57d" }],
   "build": { "command": "node scripts/pull.mjs" },
   "observability": { "enabled": true }
 }

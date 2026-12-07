@@ -10,7 +10,6 @@ import products from '../api/products.js';
 import settings from '../api/settings.js';
 import track from '../api/track.js';
 import db from '../lib/db.js';
-import stats from '../lib/stats.js';
 
 const routes = { account, admin, contact, coupon, customers, img, order, products, settings, track };
 
@@ -48,13 +47,13 @@ export default {
   async fetch(request, env, ctx) {
     // Make the Worker's variables and secrets readable as process.env, like on Vercel.
     for (const k of Object.keys(env)) if (typeof env[k] === 'string') process.env[k] = env[k];
+    db.bind(env.DB);
     const url = new URL(request.url);
     const m = /^\/api\/([a-z]+)\/?$/.exec(url.pathname);
     if (m) {
       const handler = routes[m[1]];
       if (!handler) return new Response(JSON.stringify({ ok: false }), { status: 404, headers: { 'Content-Type': 'application/json' } });
-      try { return await run(handler, request, url); }
-      finally { ctx.waitUntil(Promise.all([db.__done(), stats.__done()])); }
+      return run(handler, request, url);
     }
     // Same URL behaviour as before: "/" and "/admin/" serve their index page, /product-<slug>.html serves the product page.
     const serve = (path) => env.ASSETS.fetch(new Request(new URL(path, url), request));

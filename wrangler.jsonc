@@ -1,0 +1,15 @@
+{
+  "name": "thread-shop",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/product-*", "/", "/admin", "/admin/"]
+  },
+  "build": { "command": "node scripts/pull.mjs" },
+  "observability": { "enabled": true }
+}

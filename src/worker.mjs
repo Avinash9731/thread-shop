@@ -1,0 +1,67 @@
+import { Buffer } from 'node:buffer';
+import account from '../api/account.js';
+import admin from '../api/admin.js';
+import contact from '../api/contact.js';
+import coupon from '../api/coupon.js';
+import customers from '../api/customers.js';
+import img from '../api/img.js';
+import order from '../api/order.js';
+import products from '../api/products.js';
+import settings from '../api/settings.js';
+import track from '../api/track.js';
+import db from '../lib/db.js';
+import stats from '../lib/stats.js';
+
+const routes = { account, admin, contact, coupon, customers, img, order, products, settings, track };
+
+// Runs a Vercel-style handler (req, res) and turns the result into a Response.
+async function run(handler, request, url) {
+  const headers = {};
+  request.headers.forEach((v, k) => { headers[k] = v; });
+  let body = {};
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const text = await request.text();
+    try { body = JSON.parse(text); } catch (_) { body = text ? {} : {}; }
+  }
+  const req = { method: request.method, headers, body, query: Object.fromEntries(url.searchParams), url: url.pathname + url.search };
+  return new Promise((resolve) => {
+    const h = new Headers();
+    const res = {
+      statusCode: 200,
+      setHeader(k, v) { if (String(k).toLowerCase() === 'set-cookie') h.append('Set-Cookie', String(v)); else h.set(k, String(v)); return this; },
+      getHeader(k) { return h.get(k); },
+      end(data) {
+        const empty = data === undefined || data === null || res.statusCode === 204;
+        resolve(new Response(empty ? null : (typeof data === 'string' || data instanceof Uint8Array ? data : Buffer.from(data)), { status: res.statusCode, headers: h }));
+      },
+    };
+    Promise.resolve(handler(req, res)).catch((e) => {
+      console.error(e);
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify({ ok: false, error: 'Server error.' }));
+    });
+  });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    // Make the Worker's variables and secrets readable as process.env, like on Vercel.
+    for (const k of Object.keys(env)) if (typeof env[k] === 'string') process.env[k] = env[k];
+    const url = new URL(request.url);
+    const m = /^\/api\/([a-z]+)\/?$/.exec(url.pathname);
+    if (m) {
+      const handler = routes[m[1]];
+      if (!handler) return new Response(JSON.stringify({ ok: false }), { status: 404, headers: { 'Content-Type': 'application/json' } });
+      try { return await run(handler, request, url); }
+      finally { ctx.waitUntil(Promise.all([db.__done(), stats.__done()])); }
+    }
+    // Same URL behaviour as before: "/" and "/admin/" serve their index page, /product-<slug>.html serves the product page.
+    const serve = (path) => env.ASSETS.fetch(new Request(new URL(path, url), request));
+    if (url.pathname === '/') return serve('/index.html');
+    if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url).href + url.search, 308);
+    if (url.pathname === '/admin/') return serve('/admin/index.html');
+    if (/^\/product-[^/]+\.html$/.test(url.pathname)) return serve('/product.html');
+    return env.ASSETS.fetch(request);
+  },
+};

@@ -36,3 +36,4 @@
 .h3d-hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){.h3d *,.h3d{animation:none!important;transition:none!important}}
+body.home3d main>section.hero{display:none!important}

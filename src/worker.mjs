@@ -57,7 +57,14 @@ export default {
     }
     // Same URL behaviour as before: "/" and "/admin/" serve their index page, /product-<slug>.html serves the product page.
     const serve = (path) => env.ASSETS.fetch(new Request(new URL(path, url), request));
-    if (url.pathname === '/') return serve('/index.html');
+    if (url.pathname === '/') {
+      const r = await serve('/index.html');
+      if (!r.ok) return r;
+      return new HTMLRewriter()
+        .on('head', { element(e) { e.append('<link rel="stylesheet" href="/assets/h3d.css">', { html: true }); } })
+        .on('body', { element(e) { e.append('<script src="/assets/h3d.js" defer></script>', { html: true }); } })
+        .transform(r);
+    }
     if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url).href + url.search, 308);
     if (url.pathname === '/admin/') return serve('/admin/index.html');
     if (/^\/product-[^/]+\.html$/.test(url.pathname)) return serve('/product.html');

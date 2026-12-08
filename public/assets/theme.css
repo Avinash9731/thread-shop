@@ -69,3 +69,5 @@ main .card .quick{border-radius:999px!important}
 main .card .meta h3,main .card .meta h3 a{font:700 16px var(--hd)!important}
 main .toolbar a.on,main .toolbar button.on,main .toolbar .active{background:var(--rust)!important;color:#fff!important;border-radius:999px!important}
 html body footer.ft{margin-top:0}
+main h1:not(.page-h h1){font:800 clamp(34px,4.2vw,60px)/1 var(--hd)!important;letter-spacing:-.045em!important}
+main h2:not(.sec):not(.page-h h2){font-family:var(--hd)!important;font-weight:800!important;letter-spacing:-.04em!important}

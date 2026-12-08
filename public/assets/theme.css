@@ -1,0 +1,57 @@
+/* THREAD theme layer: matches the 3D hero. Loaded on every page. */
+:root{--ink:#0f0f10;--rust:#c2410c;--indigo:#1e3a8a;--wine:#9f1239;--forest:#14532d;--plum:#3b0764;--hd:"Manrope",system-ui,sans-serif}
+html body{font-family:"Manrope",system-ui,sans-serif}
+html body .btn{border-radius:999px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;padding:14px 28px!important}
+/* header */
+html body header.bar{background:rgba(15,15,16,.9)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)!important;color:#fff}
+html body header.bar a,html body header.bar button,html body header.bar svg{color:#fff!important;stroke:currentColor}
+html body header.bar .logo,html body header.bar [class*=brand]{font-family:var(--hd)!important;font-weight:800!important;letter-spacing:.14em!important}
+/* full-bleed colour bands on the home page */
+main>section.section.wrap,main>section.look,main>section.perks3{position:relative;padding-top:72px!important;padding-bottom:80px!important;color:#fff;box-shadow:0 0 0 100vmax var(--band,var(--ink));clip-path:inset(0 -100vmax);background:var(--band,var(--ink))}
+main>section.section.wrap:nth-of-type(1){--band:var(--ink)}
+main>section.section.wrap:nth-of-type(2){--band:var(--rust)}
+main>section.section.wrap:nth-of-type(3){--band:var(--indigo)}
+main>section.look{--band:var(--ink)}
+main>section.perks3{--band:var(--ink)}
+/* section headings: big, left, heavy */
+main .head{text-align:left!important;margin-bottom:40px!important}
+main .head .kick{color:rgba(255,255,255,.65)!important;font:600 13px var(--hd)!important;text-transform:none!important;letter-spacing:0!important}
+main h2.sec{font:800 clamp(38px,6.4vw,92px)/.92 var(--hd)!important;letter-spacing:-.045em!important;color:#fff!important;text-align:left!important;margin:6px 0 0!important}
+/* product cards: arch photo like the hero */
+main .grid{gap:28px!important}
+main .card .ph{border-radius:999px 999px 22px 22px!important;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+main .card:hover .ph{transform:translateY(-8px) rotate(-1.2deg)}
+main .card .meta{color:#fff!important;font-weight:700!important;margin-top:16px!important}
+main .card .meta *{color:#fff!important}
+main .card .sub{color:rgba(255,255,255,.7)!important}
+main .card .badge,main .card .tag{border-radius:999px!important}
+main p.more .btn{background:#fff!important;color:#111!important;border:0!important}
+main p.more .btn:hover{background:var(--rust)!important;color:#fff!important}
+/* category tiles */
+main .cats{gap:24px!important}
+main .cat .tile{border-radius:999px 999px 22px 22px!important;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+main .cat span{color:#fff!important;font:800 22px var(--hd)!important;letter-spacing:-.02em!important}
+/* look-book strip */
+main .look a{border-radius:999px 999px 22px 22px!important;overflow:hidden}
+main .look img{border-radius:inherit}
+/* ticker */
+main .ticker{background:var(--wine)!important;color:#fff!important;border:0!important}
+main .ticker span{font:800 clamp(20px,2.4vw,30px) var(--hd)!important;letter-spacing:-.02em!important;text-transform:none!important}
+/* embroidery */
+main section.edit{background:var(--forest)!important;color:#fff}
+main section.edit h2{font:800 clamp(34px,5vw,72px)/.95 var(--hd)!important;letter-spacing:-.04em!important;color:#fff!important}
+main section.edit p,main section.edit li{color:rgba(255,255,255,.8)!important}
+main section.edit .edit-img{border-radius:999px 999px 24px 24px!important;outline:2px dashed rgba(255,255,255,.5);outline-offset:12px}
+main section.edit .btn{background:#fff!important;color:#111!important}
+/* perks */
+main .perks3,main .perks3 *{color:#fff}
+main .perks3 h3,main .perks3 b{font:800 20px var(--hd)!important}
+main .perks3 p{color:rgba(255,255,255,.7)!important}
+/* offer banner */
+main section.banner{background:var(--plum)!important;color:#fff!important}
+main section.banner h2{font:800 clamp(36px,6vw,84px)/.92 var(--hd)!important;letter-spacing:-.045em!important;color:#fff!important}
+main section.banner .btn{background:#fff!important;color:#111!important}
+/* footer */
+html body footer.ft{background:var(--ink)!important}
+html body footer.ft h4,html body footer.ft b{font-family:var(--hd)!important}
+@media(max-width:700px){main>section.section.wrap,main>section.look,main>section.perks3{padding-top:48px!important;padding-bottom:56px!important}}

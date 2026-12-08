@@ -24,7 +24,7 @@ Promise.all([fetch('/api/products').then(function(r){return r.json()}).catch(fun
 });
 var el=document.createElement('section');el.className='h3d';el.setAttribute('aria-label','Featured products');el.tabIndex=0;
 el.innerHTML='<div class="h3d-word"></div><div class="h3d-stage"><div class="h3d-ring"></div><div class="h3d-ring r2"></div><div class="h3d-needle"></div><div class="h3d-img"></div><div class="h3d-tag"></div></div><div class="h3d-copy"><h1></h1><p></p><a class="h3d-btn" href="#">Shop now</a></div><div class="h3d-nav"><button type="button" aria-label="Previous" data-d="-1">&larr;</button><div class="h3d-dots"></div><button type="button" aria-label="Next" data-d="1">&rarr;</button></div><div class="h3d-hint">Drag or swipe to explore</div>';
-hero.style.display='none';hero.parentNode.insertBefore(el,hero);
+hero.style.display='none';document.body.classList.add('home3d');hero.parentNode.insertBefore(el,hero);
 var q=function(s){return el.querySelector(s)},i=0,timer,dots=q('.h3d-dots');
 S.forEach(function(_,k){var b=document.createElement('i');b.onclick=function(){go(k)};dots.appendChild(b)});
 function draw(){

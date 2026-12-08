@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/product-*", "/", "/admin", "/admin/"]
+    "run_worker_first": ["/api/*", "/product-*", "/", "/admin", "/admin/","/*.html"]
   },
   "d1_databases": [{ "binding": "DB", "database_name": "thread-shop", "database_id": "91c296bf-e81e-4a0c-9c6d-db5a56fad57d" }],
   "build": { "command": "node scripts/pull.mjs" },

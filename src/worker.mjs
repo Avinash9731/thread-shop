@@ -64,6 +64,7 @@ export default {
       if (home) rw.on('body', { element(e) { e.append('<script src="/assets/h3d.js" defer></script>', { html: true }); } });
       return rw.transform(r);
     };
+    if (url.pathname === '/index.html') return Response.redirect(new URL('/', url).href + url.search, 301);
     if (url.pathname === '/') {
       const r = await serve('/index.html');
       return r.ok ? skin(r, true) : r;

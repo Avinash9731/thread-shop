@@ -4,6 +4,7 @@ import admin from '../api/admin.js';
 import contact from '../api/contact.js';
 import coupon from '../api/coupon.js';
 import customers from '../api/customers.js';
+import hero from '../api/hero.js';
 import img from '../api/img.js';
 import order from '../api/order.js';
 import products from '../api/products.js';
@@ -11,7 +12,7 @@ import settings from '../api/settings.js';
 import track from '../api/track.js';
 import db from '../lib/db.js';
 
-const routes = { account, admin, contact, coupon, customers, img, order, products, settings, track };
+const routes = { account, admin, contact, coupon, customers, hero, img, order, products, settings, track };
 
 // Runs a Vercel-style handler (req, res) and turns the result into a Response.
 async function run(handler, request, url) {

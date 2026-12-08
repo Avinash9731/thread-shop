@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const { put } = require('../lib/blob');
 const stats = require('../lib/stats');
-const { read, mutate, HttpError, restock, send, slugify } = require('../lib/db');
+const { read, mutate, q, HttpError, restock, send, slugify } = require('../lib/db');
 
 const STATUSES = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 const CATS = ['Tops', 'Bottoms', 'Outerwear', 'Accessories'];
@@ -36,6 +36,31 @@ module.exports = async (req, res) => {
     if (a === 'logout') { setCookie(res, '', 0); return send(res, 200, { ok: true }); }
     if (!authed(req)) return send(res, 401, { ok: false, error: 'Please log in.' });
 
+    if (a === 'hero_get') {
+      const { rows } = await q("select v from meta where k='hero'");
+      let slides = null; try { slides = rows[0] ? JSON.parse(rows[0].v) : null; } catch (_) {}
+      return send(res, 200, { ok: true, slides });
+    }
+    if (a === 'hero_save') {
+      const list = Array.isArray(b.slides) ? b.slides.slice(0, 12) : [];
+      const out = [];
+      for (const x of list) {
+        let img = String(x.img || '').trim().slice(0, 500);
+        if (x.imageData) {
+          const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(x.imageData);
+          const buf = m ? Buffer.from(m[1], 'base64') : null;
+          if (!buf || buf.length > 3.5e6 || buf[0] !== 0xff || buf[1] !== 0xd8) throw new HttpError(422, 'Use a JPG photo under 3 MB.');
+          const name = 'uploads/' + crypto.randomBytes(8).toString('hex') + '.jpg';
+          await put(name, buf);
+          img = '/api/img?p=' + name;
+        }
+        const t = (v, n) => String(v || '').trim().slice(0, n);
+        const bg = /^#[0-9a-fA-F]{6}$/.test(x.bg || '') ? x.bg : '#1b1b1b';
+        out.push({ on: x.on !== false, slug: t(x.slug, 60), word: t(x.word, 12).toUpperCase(), line: t(x.line, 80), sub: t(x.sub, 160), tag: t(x.tag, 60), link: t(x.link, 200), bg, img });
+      }
+      await q("insert into meta(k,v) values('hero',$1) on conflict(k) do update set v=excluded.v", [JSON.stringify(out)]);
+      return send(res, 200, { ok: true, slides: out });
+    }
     if (a === 'me') return send(res, 200, { ok: true });
 
     if (a === 'stats') {

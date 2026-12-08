@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home banner · THREAD admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#f6f5f2;color:#14161a}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #e4e2dc;position:sticky;top:0;z-index:5}
+header a{color:#14161a}main{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e4e2dc;border-radius:14px;padding:18px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 110px;gap:12px}
+label{display:block;font-size:12px;font-weight:600;color:#666;margin:10px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #d6d3cb;border-radius:8px;font:inherit;background:#fff}
+input[type=color]{padding:2px;height:42px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.top b{font-size:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid #14161a;background:#14161a;color:#fff;font:600 14px system-ui;cursor:pointer}
+button.l{background:#fff;color:#14161a}button.d{border-color:#b91c1c;color:#b91c1c;background:#fff}
+.pv{width:72px;height:96px;border-radius:36px 36px 8px 8px;background:#ddd center/cover;border:1px solid #ccc}
+.img{display:flex;gap:12px;align-items:center;margin-top:8px}.msg{margin-left:12px;font-weight:600}
+.hint{font-size:12px;color:#777;margin-top:2px}
+@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>Home banner slides</b><span><a href="/admin/">← Admin</a> &nbsp; <a href="/" target="_blank">View site</a></span></header>
+<main><div id="login" class="card" hidden>Please <a href="/admin/">log in to admin</a> first, then reopen this page.</div>
+<div id="app" hidden>
+<p class="hint">Each slide = one screen of the home banner. Pick a product to auto-fill its name, price and photo, or leave it empty for a custom slide. Anything you type overrides the product.</p>
+<div id="list"></div>
+<button class="l" id="add">+ Add slide</button> <button id="save">Save banner</button><span class="msg" id="msg"></span>
+<p class="hint">Reset to default: delete all slides and save.</p></div></main>
+<script>
+var S=[],P=[];
+var $=function(i){return document.getElementById(i)};
+function api(b){b.action=b.action;return fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin':'1'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function blank(){return{on:true,slug:'',word:'',line:'',sub:'',tag:'',link:'',bg:'#1e3a8a',img:'',imageData:''}}
+function render(){var h='';
+ S.forEach(function(s,i){
+  h+='<div class="card" data-i="'+i+'"><div class="top"><b>Slide '+(i+1)+'</b><span><button class="l" data-a="up">↑</button> <button class="l" data-a="dn">↓</button> <button class="d" data-a="del">Delete</button></span></div>'+
+  '<label><input type="checkbox" data-f="on" style="width:auto" '+(s.on!==false?'checked':'')+'> Show this slide</label>'+
+  '<div class="row"><div><label>Product (optional)</label><select data-f="slug"><option value="">— none (custom) —</option>'+P.map(function(p){return '<option value="'+p.slug+'"'+(p.slug===s.slug?' selected':'')+'>'+esc(p.n)+' · ₹'+p.p+'</option>'}).join('')+'</select></div>'+
+  '<div><label>Big word behind photo (max 12 letters)</label><input data-f="word" maxlength="12" value="'+esc(s.word)+'" placeholder="e.g. DENIM"></div></div>'+
+  '<div class="row"><div><label>Headline</label><input data-f="line" maxlength="80" value="'+esc(s.line)+'" placeholder="Denim that gets better."></div>'+
+  '<div><label>Sub text</label><input data-f="sub" maxlength="160" value="'+esc(s.sub)+'"></div></div>'+
+  '<div class="row3"><div><label>Price tag text (blank = product name · price)</label><input data-f="tag" maxlength="60" value="'+esc(s.tag)+'" placeholder="Oversized Tee · ₹1,299"></div>'+
+  '<div><label>Button link (blank = product page)</label><input data-f="link" value="'+esc(s.link)+'" placeholder="/shop.html"></div>'+
+  '<div><label>Colour</label><input type="color" data-f="bg" value="'+esc(s.bg||'#1b1b1b')+'"></div></div>'+
+  '<div class="img"><div class="pv" style="background-image:url(\''+esc(s.imageData||s.img||((P.filter(function(p){return p.slug===s.slug})[0]||{}).img)||'')+'\')"></div><div><label style="margin:0">Photo (JPG/PNG; blank = product photo)</label><input type="file" accept="image/*" data-a="file"><div class="hint">Or paste an image link:</div><input data-f="img" value="'+esc(s.img)+'" placeholder="https://…"></div></div></div>'});
+ $('list').innerHTML=h||'<div class="card">No slides. The default banner is shown. Click “Add slide”.</div>'}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('list').addEventListener('input',function(e){var c=e.target.closest('.card'),f=e.target.getAttribute('data-f');if(!c||!f)return;var s=S[+c.dataset.i];s[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='img'){s.imageData=''}});
+$('list').addEventListener('change',function(e){var f=e.target.getAttribute('data-f'),c=e.target.closest('.card');if(f==='slug'||f==='img')render();
+ if(e.target.getAttribute('data-a')==='file'&&e.target.files[0]){var s=S[+c.dataset.i],fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1100/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);s.imageData=cv.toDataURL('image/jpeg',.88);s.img='';render()};im.src=fr.result};fr.readAsDataURL(e.target.files[0])}});
+$('list').addEventListener('click',function(e){var a=e.target.getAttribute('data-a'),c=e.target.closest('.card');if(!c||!a||a==='file')return;var i=+c.dataset.i;
+ if(a==='del')S.splice(i,1);if(a==='up'&&i>0)S.splice(i-1,0,S.splice(i,1)[0]);if(a==='dn'&&i<S.length-1)S.splice(i+1,0,S.splice(i,1)[0]);render()});
+$('add').onclick=function(){if(S.length<12){S.push(blank());render()}};
+$('save').onclick=function(){$('msg').textContent='Saving…';api({action:'hero_save',slides:S}).then(function(r){if(r.ok){S=r.slides;render();$('msg').textContent='Saved. Live in about a minute.'}else $('msg').textContent=r.error||'Could not save.'})};
+Promise.all([api({action:'hero_get'}),fetch('/api/products').then(function(r){return r.json()})]).then(function(a){
+ if(a[0]._s===401){$('login').hidden=false;return}
+ P=(a[1].products||a[1]);S=a[0].slides||[];$('app').hidden=false;render()});
+</script></body></html>

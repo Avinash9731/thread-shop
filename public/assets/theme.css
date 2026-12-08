@@ -77,3 +77,4 @@ html body header.bar nav.main{background:var(--ink)!important;border-top:1px sol
 html body header.bar nav.main a{color:#fff!important;border-color:rgba(255,255,255,.12)!important;background:transparent!important;font:700 18px var(--hd)!important}
 html body header.bar nav.main a.on,html body header.bar nav.main a[aria-current]{color:var(--rust)!important}
 }
+html body header.bar .menu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:24px!important}

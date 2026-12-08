@@ -59,3 +59,13 @@ html body footer.ft h4,html body footer.ft b{font-family:var(--hd)!important}
 
 body.home3d,body.home3d main{background:var(--ink)!important}
 main .ticker{margin:0!important}
+/* inner pages (shop, product, cart, about...) */
+main .page-h{position:relative;background:var(--rust);color:#fff;box-shadow:0 0 0 100vmax var(--rust);clip-path:inset(0 -100vmax);padding:56px 0 48px!important;margin-bottom:36px!important}
+main .page-h h1{font:800 clamp(52px,10vw,150px)/.85 var(--hd)!important;letter-spacing:-.05em!important;color:#fff!important;margin:10px 0!important}
+main .page-h,main .page-h a,main .page-h p{color:rgba(255,255,255,.85)!important}
+main .page-h h1{color:#fff!important}
+main .card .tag{top:auto!important;bottom:16px!important;left:50%!important;transform:translateX(-50%);border-radius:999px!important;background:#fff!important;color:#111!important;padding:6px 14px!important;font-weight:700!important}
+main .card .quick{border-radius:999px!important}
+main .card .meta h3,main .card .meta h3 a{font:700 16px var(--hd)!important}
+main .toolbar a.on,main .toolbar button.on,main .toolbar .active{background:var(--rust)!important;color:#fff!important;border-radius:999px!important}
+html body footer.ft{margin-top:0}
